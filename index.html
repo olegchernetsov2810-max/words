@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Слова">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Английские слова</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--sf:#fff;--ink:#14213d;--mute:#5b6679;--line:#d5dce8;--acc:#2f5bea;--ai:#fff;--ok:#16895a;--okb:#dff3e9;--bad:#c93a46;--badb:#fbe3e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--sf:#19223a;--ink:#e8edf8;--mute:#9aa7c0;--line:#2b3656;--acc:#7b9cff;--ai:#0f1626;--ok:#52d09b;--okb:#14382c;--bad:#ff7a85;--badb:#401c22}}
+:root[data-theme="dark"]{--bg:#0f1626;--sf:#19223a;--ink:#e8edf8;--mute:#9aa7c0;--line:#2b3656;--acc:#7b9cff;--ai:#0f1626;--ok:#52d09b;--okb:#14382c;--bad:#ff7a85;--badb:#401c22}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:24px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em}
+h2{font-size:18px;margin:22px 0 8px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.tabs{display:flex;gap:4px;margin:16px 0;background:var(--line);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);font:600 13px Onest,system-ui,sans-serif;padding:10px 2px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(20,33,61,.15)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{width:100%;min-height:240px;background:var(--sf);border:2px solid var(--line);border-radius:20px;padding:22px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;cursor:pointer;font:inherit;color:inherit}
+.big{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.tr{font-size:28px;font-weight:600;color:var(--acc)}
+.ex{color:var(--ink);font-size:16px;max-width:32ch}.ex em{color:var(--mute);font-style:normal;display:block;margin-top:4px}
+.hint{color:var(--mute);font-size:14px}
+.row{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;border:2px solid var(--line);background:var(--sf);color:var(--ink);font:600 16px Onest,system-ui,sans-serif;padding:14px 10px;border-radius:14px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--ai)}
+.btn:disabled{opacity:.45;cursor:default}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{border:2px solid var(--line);background:var(--sf);color:var(--ink);font:600 18px Onest,system-ui,sans-serif;padding:14px;border-radius:14px;cursor:pointer;text-align:left}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb)}
+.score{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px;margin-bottom:10px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--sf);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+li span{color:var(--mute);font-size:15px;display:block}
+.done{text-align:center;padding:28px 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--sf);border:2px solid var(--line);border-radius:14px;padding:12px}
+.stat b{font-size:26px;display:block;line-height:1.1}.stat span{color:var(--mute);font-size:14px}
+.chart{display:flex;gap:3px;height:150px;background:var(--sf);border:2px solid var(--line);border-radius:14px;padding:8px 6px 6px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;font-size:11px;color:var(--mute)}
+.bw{flex:1;width:100%;display:flex;align-items:flex-end}
+.bw i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+textarea,select{width:100%;background:var(--sf);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Английские слова</h1>
+  <p class="sub" id="prog"></p>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="today" aria-selected="true">Сегодня</button>
+    <button role="tab" data-t="check" aria-selected="false">Проверка</button>
+    <button role="tab" data-t="review" aria-selected="false">Повтор</button>
+    <button role="tab" data-t="stats" aria-selected="false">Прогресс</button>
+  </div>
+  <section id="today"></section>
+  <section id="check" hidden></section>
+  <section id="review" hidden></section>
+  <section id="stats" hidden></section>
+  <section id="qz" hidden></section>
+</div>
+<script>
+var DATA = "#Действия\nachieve|достигать|She worked hard to achieve her goal.|Она много работала, чтобы достичь своей цели.\nafford|позволить себе|I cannot afford a new car.|Я не могу позволить себе новую машину.\nborrow|брать взаймы|Can I borrow your pen?|Можно взять у тебя ручку?\ncarry|нести|Please carry this bag for me.|Пожалуйста, понеси эту сумку.\nchoose|выбирать|It is hard to choose one dish.|Трудно выбрать одно блюдо.\nconnect|соединять|Connect the phone to Wi-Fi.|Подключи телефон к Wi-Fi.\ndecide|решать|We need to decide today.|Нам нужно решить сегодня.\ndevelop|развивать|They develop mobile apps.|Они разрабатывают мобильные приложения.\nforget|забывать|Do not forget your keys.|Не забудь свои ключи.\ngather|собирать|People gather in the square.|Люди собираются на площади.\nguess|догадываться|Can you guess my age?|Можешь угадать мой возраст?\nimprove|улучшать|I want to improve my English.|Я хочу улучшить свой английский.\ninvite|приглашать|I will invite her to dinner.|Я приглашу её на ужин.\nlend|одалживать|Could you lend me ten dollars?|Не мог бы ты одолжить мне десять долларов?\nmanage|справляться|She managed to finish on time.|Ей удалось закончить вовремя.\nnotice|замечать|Did you notice the new sign?|Ты заметил новую вывеску?\noffer|предлагать|They offer free delivery.|Они предлагают бесплатную доставку.\nrealize|осознавать|I realized I was wrong.|Я осознал, что был неправ.\nreceive|получать|I received your letter.|Я получил твоё письмо.\nreduce|сокращать|We must reduce costs.|Мы должны сократить расходы.\nrefuse|отказываться|He refused to help.|Он отказался помогать.\nremember|помнить|I remember that day well.|Я хорошо помню тот день.\nreplace|заменять|Replace the old battery.|Замените старую батарею.\nrequire|требовать|This job requires experience.|Эта работа требует опыта.\nsearch|искать|I search for cheap flights.|Я ищу дешёвые авиабилеты.\nsuggest|предлагать идею|I suggest we leave early.|Я предлагаю уйти пораньше.\ntrust|доверять|You can trust me.|Мне можно доверять.\nwonder|интересоваться|I wonder what time it is.|Интересно, который час.\nworry|беспокоиться|Do not worry about it.|Не переживай об этом.\n#Описания\nancient|древний|We visited an ancient temple.|Мы посетили древний храм.\nbrave|храбрый|He was brave enough to speak up.|Он был достаточно храбр, чтобы высказаться.\ndelicious|вкусный|This soup is delicious.|Этот суп очень вкусный.\nenough|достаточно|We have enough time.|У нас достаточно времени.\nexpensive|дорогой|That hotel is too expensive.|Тот отель слишком дорогой.\nlonely|одинокий|He felt lonely in the big city.|Ему было одиноко в большом городе.\npatient|терпеливый|Be patient with beginners.|Будь терпелив с новичками.\nquiet|тихий|The street is quiet at night.|Ночью на улице тихо.\nshy|застенчивый|She is shy with strangers.|Она стесняется незнакомцев.\ntired|уставший|I am tired after work.|Я устал после работы.\nunusual|необычный|What an unusual idea!|Какая необычная идея!\nuseful|полезный|This app is very useful.|Это приложение очень полезное.\nvaluable|ценный|Time is valuable.|Время ценно.\n#Жизнь\nadvice|совет|Can I ask you for advice?|Можно попросить у тебя совета?\nharm|вред|Smoking does harm to your health.|Курение вредит вашему здоровью.\njourney|путешествие|The journey took three days.|Путешествие заняло три дня.\nknowledge|знание|Knowledge is power.|Знание — сила.\nsurprise|сюрприз|The party was a surprise.|Вечеринка была сюрпризом.";
+var W = [], BY = {}, tp = "";
+DATA.split("\n").forEach(function(l){ if (l[0] == "#") { tp = l.slice(1); return; } var p = l.split("|"), o = {w:p[0], t:p[1], e:p[2], r:p[3], c:tp}; W.push(o); BY[o.w] = o; });
+
+function td(d){ d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth()+1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+var KEY = "ew2";
+function fresh(){ return {learned:{}, review:[], pend:[], log:{}, tests:[], today:null, per:20, last:null, start:td()}; }
+function load(){ var d = fresh(); try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) for (var k in s) d[k] = s[k]; } catch (e) {} return d; }
+var S = load();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+function $(id){ return document.getElementById(id); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length-1; i > 0; i--) { var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function say(w){ try { var u = new SpeechSynthesisUtterance(w); u.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function lg(){ var d = td(); return S.log[d] || (S.log[d] = {n:0, ok:0, bad:0}); }
+function hdr(){ var n = Object.keys(S.learned).length; $("prog").textContent = "Выучено " + n + " из " + W.length + " слов"; $("fill").style.width = (n / W.length * 100) + "%"; }
+
+var P = ["today","check","review","stats","qz"], R = {};
+function go(id){ P.forEach(function(p){ $(p).hidden = p != id; }); document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.t == id); }); }
+function open(id){ R[id](); go(id); hdr(); window.scrollTo(0, 0); }
+
+/* Сегодня */
+var rev = false;
+function ensureToday(force){
+  var t = S.today;
+  if (!t || t.date != td() || !t.words.length || (force && t.done)) {
+    var pool = W.filter(function(x){ return !S.learned[x.w]; });
+    S.today = {date:td(), words:pool.slice(0, S.per).map(function(x){ return x.w; }), i:0, done:false}; save(); rev = false;
+  }
+}
+function finishDay(){
+  var t = S.today;
+  t.words.forEach(function(w){ S.learned[w] = td(); if (S.pend.indexOf(w) < 0) S.pend.push(w); });
+  lg().n += t.words.length; t.done = true; save();
+}
+R.today = function(force){
+  ensureToday(force); var t = S.today, el = $("today");
+  if (!t.words.length) { el.innerHTML = '<div class="done"><div class="big">Все слова пройдены</div><p class="sub">Новые слова можно добавить в базу.</p></div>'; return; }
+  if (t.done) {
+    el.innerHTML = '<div class="done"><div class="big">На сегодня всё</div><p class="sub">Сегодня выучено слов: ' + t.words.length + '. Они попадут в проверку недели.</p><div class="row"><button class="btn" id="more">Учить ещё</button></div></div>';
+    $("more").onclick = function(){ R.today(true); }; return;
+  }
+  var w = BY[t.words[t.i]], last = t.i == t.words.length - 1;
+  el.innerHTML = '<button class="card" id="fl" aria-label="Показать перевод"><div class="hint">Тема: ' + w.c + ', слово ' + (t.i+1) + ' из ' + t.words.length + '</div><div class="big">' + w.w + '</div>' +
+    (rev ? '<div class="tr">' + w.t + '</div><div class="ex">' + w.e + '<em>' + w.r + '</em></div>' : '<div class="hint">Нажмите, чтобы увидеть перевод и пример</div>') + '</button>' +
+    '<div class="row"><button class="btn" id="sy">Произнести</button><button class="btn pri" id="nx">' + (last ? "Закончить день" : "Дальше") + '</button></div>';
+  $("fl").onclick = function(){ rev = !rev; R.today(); };
+  $("sy").onclick = function(){ say(w.w); };
+  $("nx").onclick = function(){ rev = false; t.i++; if (t.i >= t.words.length) finishDay(); save(); hdr(); R.today(); };
+};
+
+/* Тест */
+var Z = null;
+function startQ(kind, words){ Z = {kind:kind, qs:shuffle(words), i:0, bad:[], ok:0}; setQ(); renderZ(); go("qz"); window.scrollTo(0, 0); }
+function setQ(){ var w = BY[Z.qs[Z.i]]; Z.o = shuffle(shuffle(W.filter(function(x){ return x.t != w.t; })).slice(0, 3).concat([w])); Z.ans = false; Z.pk = -1; }
+function renderZ(){
+  var w = BY[Z.qs[Z.i]], h = '<div class="score"><span>Вопрос ' + (Z.i+1) + ' из ' + Z.qs.length + '</span><button class="lnk" id="qx">Выйти</button></div><div class="card" style="cursor:default;min-height:130px"><div class="big">' + w.w + '</div></div><div class="opts">';
+  Z.o.forEach(function(o, i){ var c = Z.ans ? (o === w ? " ok" : (i == Z.pk ? " bad" : "")) : ""; h += '<button class="opt' + c + '" data-i="' + i + '"' + (Z.ans ? " disabled" : "") + '>' + o.t + '</button>'; });
+  h += '</div>';
+  if (Z.ans) h += '<p class="ex" style="margin:14px auto;text-align:center">' + w.e + '<em>' + w.r + '</em></p><div class="row"><button class="btn pri" id="qn">' + (Z.i+1 < Z.qs.length ? "Дальше" : "Завершить") + '</button></div>';
+  $("qz").innerHTML = h;
+  $("qx").onclick = function(){ if (confirm("Выйти из теста? Результат не засчитается.")) open(Z.kind == "week" ? "check" : "review"); };
+  document.querySelectorAll("#qz .opt").forEach(function(b){ b.onclick = function(){
+    var i = +b.dataset.i; Z.ans = true; Z.pk = i;
+    if (Z.o[i] === w) { Z.ok++; lg().ok++; } else { Z.bad.push(w.w); lg().bad++; }
+    save(); renderZ(); }; });
+  if (Z.ans) $("qn").onclick = function(){ if (Z.i + 1 < Z.qs.length) { Z.i++; setQ(); renderZ(); } else finishZ(); };
+}
+function finishZ(){
+  var k = Z.kind, n = Z.qs.length, bad = Z.bad, msg;
+  if (k == "week") { var add = 0; bad.forEach(function(w){ if (S.review.indexOf(w) < 0) { S.review.push(w); add++; } }); S.pend = []; S.last = td(); msg = add ? "В папку повторения добавлено слов: " + add + "." : "Ошибок нет, папка не пополнилась."; }
+  else if (bad.length) msg = "Есть ошибки, поэтому папка остаётся прежней. Повторите слова и сдайте тест ещё раз.";
+  else { S.review = []; msg = "Все ответы верные, папка повторения очищена."; }
+  S.tests.push({d:td(), k:k, ok:Z.ok, n:n}); save(); hdr();
+  var h = '<div class="done"><div class="big">' + Z.ok + ' из ' + n + '</div><p class="sub">' + msg + '</p>';
+  if (bad.length) h += '<ul style="text-align:left;margin-top:12px">' + bad.map(function(w){ var x = BY[w]; return '<li><b>' + x.w + ' — ' + x.t + '</b><span>' + x.e + '</span></li>'; }).join("") + '</ul>';
+  $("qz").innerHTML = h + '<div class="row"><button class="btn pri" id="dn">Готово</button></div></div>';
+  $("dn").onclick = function(){ open(k == "week" ? "check" : "review"); };
+}
+
+/* Проверка недели */
+R.check = function(){
+  var n = S.pend.length, d = Math.round((new Date(td()) - new Date(S.last || S.start)) / 864e5);
+  $("check").innerHTML = '<p class="sub">Слов ждут проверки: ' + n + '. Дней с прошлой проверки: ' + d + '.</p><p class="hint">' + (d < 7 ? "Обычно проверка проходит раз в неделю, но можно пройти её раньше." : "Пора пройти проверку недели.") + '</p><div class="row"><button class="btn pri" id="wk"' + (n ? "" : " disabled") + '>Начать проверку</button></div><p class="hint" style="margin-top:12px">Слова с ошибками попадут в папку «Повтор».</p>';
+  if (n) $("wk").onclick = function(){ startQ("week", S.pend.slice()); };
+};
+
+/* Повтор */
+R.review = function(){
+  var n = S.review.length;
+  var h = '<p class="sub">' + (n ? "Слов в папке: " + n + ". Повторите их и сдайте тест: если все ответы верные, папка очистится." : "Папка пуста. Сюда попадают слова, в которых вы ошиблись на проверке недели.") + '</p>';
+  if (n) h += '<div class="row"><button class="btn pri" id="rt">Сдать тест</button></div><ul style="margin-top:14px">' + S.review.map(function(w){ var x = BY[w]; return '<li><b>' + x.w + ' — ' + x.t + '</b><span>' + x.e + '<br>' + x.r + '</span></li>'; }).join("") + '</ul>';
+  $("review").innerHTML = h;
+  if (n) $("rt").onclick = function(){ startQ("review", S.review.slice()); };
+};
+
+/* Прогресс */
+function bars(a, max, fmt){
+  var m = Math.max(max, 1);
+  return '<div class="chart">' + a.map(function(x){ return '<div class="col"><span>' + (x.v ? fmt(x.v) : "&nbsp;") + '</span><div class="bw"><i style="height:' + (x.v / m * 100) + '%"></i></div><span>' + x.l + '</span></div>'; }).join("") + '</div>';
+}
+R.stats = function(){
+  var ok = 0, bad = 0, days = [], i;
+  for (var k in S.log) { ok += S.log[k].ok; bad += S.log[k].bad; }
+  for (i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); var e = S.log[td(d)]; days.push({v:e ? e.n : 0, l:d.getDate()}); }
+  var mx = Math.max.apply(null, days.map(function(x){ return x.v; }));
+  var ts = S.tests.slice(-10).map(function(x, j){ return {v:Math.round(x.ok / x.n * 100), l:j + 1}; });
+  $("stats").innerHTML = '<div class="grid"><div class="stat"><b>' + Object.keys(S.learned).length + '</b><span>слов выучено</span></div><div class="stat"><b>' + S.review.length + '</b><span>в папке повторения</span></div><div class="stat"><b>' + S.tests.length + '</b><span>тестов сдано</span></div><div class="stat"><b>' + (ok + bad ? Math.round(ok / (ok + bad) * 100) + "%" : "—") + '</b><span>верных ответов</span></div></div>' +
+    '<h2>Новые слова по дням</h2>' + bars(days, mx, String) +
+    '<h2>Результаты тестов, %</h2>' + (ts.length ? bars(ts, 100, String) : '<p class="hint">Графика пока нет: пройдите первый тест.</p>') +
+    '<h2>Слов в день</h2><select id="per">' + [10,15,20,25,30].map(function(n){ return '<option' + (n == S.per ? " selected" : "") + '>' + n + '</option>'; }).join("") + '</select>' +
+    '<h2>Резервная копия</h2><p class="hint">Скопируйте текст и сохраните в заметках. Чтобы восстановить, вставьте его сюда.</p><textarea id="bk" rows="3"></textarea><div class="row"><button class="btn" id="ex">Показать копию</button><button class="btn" id="im">Восстановить</button></div>' +
+    '<button class="lnk" id="rs" style="margin-top:20px">Сбросить весь прогресс</button>';
+  $("per").onchange = function(){ S.per = +this.value; save(); };
+  $("ex").onclick = function(){ $("bk").value = JSON.stringify(S); $("bk").select(); };
+  $("im").onclick = function(){ try { var o = JSON.parse($("bk").value); S = Object.assign(fresh(), o); save(); open("stats"); } catch (e) { alert("Не удалось прочитать копию."); } };
+  $("rs").onclick = function(){ if (confirm("Удалить весь прогресс?")) { S = fresh(); save(); open("stats"); } };
+};
+
+document.querySelectorAll(".tabs button").forEach(function(b){ b.onclick = function(){ open(b.dataset.t); }; });
+open("today");
+</script>
+</body>
+</html>
